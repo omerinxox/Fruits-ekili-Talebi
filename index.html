@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blox Fruits Perm Meyve Talep Formu</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-900 text-white">
+
+<div class="max-w-xl mx-auto mt-10 bg-gray-800 p-6 rounded-xl shadow-xl border border-gray-700">
+    <h1 class="text-3xl font-bold text-center mb-6 text-blue-400">
+        Blox Fruits Perm Meyve Talep
+    </h1>
+
+    <form id="form" class="space-y-4">
+
+        <div>
+            <label class="block mb-1">Roblox Kullanıcı Adınız:</label>
+            <input name="robloxUser" required class="w-full p-2 rounded bg-gray-700 border border-gray-600">
+        </div>
+
+        <div>
+            <label class="block mb-1">Discord Kullanıcı Adınız:</label>
+            <input name="discordUser" required class="w-full p-2 rounded bg-gray-700 border border-gray-600">
+        </div>
+
+        <div>
+            <label class="block mb-1">Gift Kodu (varsa):</label>
+            <input name="giftCode" class="w-full p-2 rounded bg-gray-700 border border-gray-600">
+        </div>
+
+        <div>
+            <label class="block mb-2">İstediğiniz PERM Meyveler:</label>
+
+            <div class="grid grid-cols-2 gap-4">
+                <!-- Example Fruits -->
+                <label class="flex items-center space-x-3 bg-gray-700 p-2 rounded-lg">
+                    <input type="checkbox" name="fruits" value="Dragon">
+                    <img src="https://tr.rbxcdn.com/3b8c03a9e8c31d5113b8c3d3e676ac16/420/420/Image/Png" class="w-12 h-12 rounded">
+                    <span>Dragon</span>
+                </label>
+
+                <label class="flex items-center space-x-3 bg-gray-700 p-2 rounded-lg">
+                    <input type="checkbox" name="fruits" value="Leopard">
+                    <img src="https://tr.rbxcdn.com/5bc0a6c8af8846a5c7b002ee3adabbde/420/420/Image/Png" class="w-12 h-12 rounded">
+                    <span>Leopard</span>
+                </label>
+
+                <label class="flex items-center space-x-3 bg-gray-700 p-2 rounded-lg">
+                    <input type="checkbox" name="fruits" value="Dough">
+                    <img src="https://tr.rbxcdn.com/484b59ae7eac2ffb5f3eeb8000a43d0b/420/420/Image/Png" class="w-12 h-12 rounded">
+                    <span>Dough</span>
+                </label>
+
+                <label class="flex items-center space-x-3 bg-gray-700 p-2 rounded-lg">
+                    <input type="checkbox" name="fruits" value="Magma">
+                    <img src="https://tr.rbxcdn.com/a6acdf7d4e7128d7f5baa8d2c772316e/420/420/Image/Png" class="w-12 h-12 rounded">
+                    <span>Magma</span>
+                </label>
+            </div>
+        </div>
+
+        <button class="w-full bg-blue-600 hover:bg-blue-700 p-3 rounded text-lg">
+            Gönder
+        </button>
+
+    </form>
+
+    <p id="status" class="text-center mt-4"></p>
+</div>
+
+<script>
+document.getElementById("form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const formData = new FormData(e.target);
+    const fruits = formData.getAll("fruits");
+
+    const data = {
+        robloxUser: formData.get("robloxUser"),
+        discordUser: formData.get("discordUser"),
+        giftCode: formData.get("giftCode"),
+        fruits
+    };
+
+    const res = await fetch("/send", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+    });
+
+    const result = await res.json();
+    document.getElementById("status").innerText = result.success
+        ? "Başarıyla gönderildi!"
+        : "Gönderilirken hata oluştu.";
+});
+</script>
+
+</body>
+</html>
